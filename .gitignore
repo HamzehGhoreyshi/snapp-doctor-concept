@@ -1,4 +1,6 @@
 node_modules
+# Ravi is a paid font: it stays on this Mac, never in the repo
+public/fonts
 dist
 .vercel
 .env*

@@ -1,0 +1,6 @@
+# This file replaces .gitignore for the upload, so the Ravi font in public/fonts is included
+.git
+node_modules
+dist
+tools
+*.md

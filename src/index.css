@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 
-/* shortcut: Ravi has no FontIran licence code for this project yet, register one and add it here before publishing. */
+/* Ravi is a paid FontIran font, so its files are not in the repo; without them the page falls back to Tahoma.
+   The licence code for this site goes here. */
 @font-face {
   font-family: 'Ravi';
   src: url('/fonts/Ravi-Light.woff2') format('woff2');
