@@ -1,0 +1,81 @@
+@import 'tailwindcss';
+
+/* shortcut: Ravi has no FontIran licence code for this project yet, register one and add it here before publishing. */
+@font-face {
+  font-family: 'Ravi';
+  src: url('/fonts/Ravi-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Ravi';
+  src: url('/fonts/Ravi-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Ravi';
+  src: url('/fonts/Ravi-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: 'Ravi', Tahoma, system-ui, sans-serif;
+  --color-navy: #003d7a; /* Snapp Doctor's button colour */
+}
+
+/* In the components layer so utilities such as hover:bg-white/10 can still override it. */
+@layer components {
+  /* White text is unreadable on the pale video, so the areas behind it are tinted Snapp Doctor blue.
+     The text has fixed sizes, so its tint is in rem from the same edges: percentages would miss it on short screens. */
+  .tint {
+    --text: calc(14rem + 40vw); /* portrait: about where the top text block ends */
+    background:
+      linear-gradient(#0060a8, rgb(0 96 168 / 0.8) var(--text), transparent calc(var(--text) + 10rem)),
+      linear-gradient(to top, #0060a8 5rem, transparent 18rem);
+    mix-blend-mode: multiply;
+
+    /* Text on the right, head left clear (pairs with the video's object position). */
+    @media (orientation: landscape) {
+      background:
+        linear-gradient(rgb(0 96 168 / 0.85) 1rem, transparent 10rem),
+        linear-gradient(to left, #0060a8 8rem, rgb(0 96 168 / 0.3) 29rem, transparent 42rem),
+        linear-gradient(to top, #0060a8 3rem, transparent 14rem),
+        radial-gradient(ellipse 54% 72% at 32% 60%, #fff 25%, #0060a8 95%);
+    }
+  }
+
+  .liquid-glass {
+    position: relative;
+    overflow: hidden;
+    border: none;
+    background: rgba(255, 255, 255, 0.01);
+    background-blend-mode: luminosity;
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  }
+
+  .liquid-glass::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1.4px;
+    border-radius: inherit;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.45) 0%,
+      rgba(255, 255, 255, 0.15) 20%,
+      rgba(255, 255, 255, 0) 40%,
+      rgba(255, 255, 255, 0) 60%,
+      rgba(255, 255, 255, 0.15) 80%,
+      rgba(255, 255, 255, 0.45) 100%
+    );
+    /* Cuts out the middle, so the gradient only shows as a border. */
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
