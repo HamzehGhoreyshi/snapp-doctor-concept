@@ -1,18 +1,26 @@
 #!/bin/bash
-# Rebuilds public/hero.mp4: takes the brain out of brain.mp4 for half of the turn and puts a 3D heart in its place.
-# Needs Blender and ffmpeg. When the heart shows and how it beats: timing.py. Its shape: heart_mesh.py.
+# Rebuilds public/hero.mp4 from brain.mp4: the view goes from the brain in the glass head down to a heart beating in the
+# chest, and back. Needs Blender and ffmpeg, takes about ten minutes. Timing and framing are in scene.py.
+# WORK=folder keeps the in-between files there; after a change in glass.py or in the framing, only the last step is needed.
 set -euo pipefail
 cd "$(dirname "$0")"
 out=${OUT:-../../public/hero.mp4}
 blender=/Applications/Blender.app/Contents/MacOS/Blender
 py=$(ls /Applications/Blender.app/Contents/Resources/*/python/bin/python3.* | head -1) # has numpy, OpenVDB and OpenImageIO
-tmp=$(mktemp -d)
-trap 'rm -rf "$tmp"' EXIT
+if [ -z "${WORK:-}" ]; then WORK=$(mktemp -d); trap 'rm -rf "$WORK"' EXIT; fi
+mkdir -p "$WORK"
 export PYTHONDONTWRITEBYTECODE=1
 
-"$py" heart_mesh.py "$tmp/heart.npz" & mesh=$!
-"$py" head.py brain.mp4 "$tmp/head.npz"
-wait $mesh
-"$blender" -b --factory-startup --python-exit-code 1 -P heart_render.py -- "$tmp/heart.npz" "$tmp/head.npz" "$tmp/h_" 108 239 >/dev/null
-"$py" palette.py brain.mp4 "$tmp"
-"$py" comp.py brain.mp4 "$tmp/head.npz" "$tmp" "$out"
+together() { for pid in "$@"; do wait "$pid"; done; }
+
+"$py" heart_mesh.py "$WORK/heart.npz" & a=$!
+"$py" body_mesh.py "$WORK/body.npz" & b=$!
+"$py" -W ignore matte.py brain.mp4 "$WORK" & c=$!
+together $a $b $c
+pids=()
+for i in 0 1 2; do
+  "$blender" -b --factory-startup --python-exit-code 1 -t 3 -P render.py -- "$WORK" $i 3 >"$WORK/render$i.log" & pids+=($!)
+done
+together "${pids[@]}"
+"$py" palette.py "$WORK"
+"$py" glass.py "$WORK" "$out"

@@ -9,7 +9,7 @@ If you cannot reach that path, ask Hamzeh to also connect the `ai-os` folder.
 Project summary lives in: `~/Desktop/AI/ai-os/10_context/projects/snapp-doctor-concept.md`
 
 ## This project
-- What it is: a one-screen Persian (RTL) hero page for Snapp Doctor (snapp.doctor), with a looping glass head whose brain turns into a heart and back, and liquid-glass UI. Labelled on the page as an unofficial concept.
+- What it is: a one-screen Persian (RTL) hero page for Snapp Doctor (snapp.doctor), with a looping video of a glass body (the view goes from the brain in the head down to the heart in the chest, and back) and liquid-glass UI. Labelled on the page as an unofficial concept.
 - Tech stack: Vite, React, TypeScript, Tailwind CSS 4. Ravi font, served from `public/fonts`.
 - How to run it: `npm install`, then `npm run dev`. `npm run build` runs the type check and the build.
 - How to deploy it: not deployed yet.
@@ -17,7 +17,7 @@ Project summary lives in: `~/Desktop/AI/ai-os/10_context/projects/snapp-doctor-c
   - Development project: turn on PonyTail at session start (`/ponytail full`) — see `~/Desktop/AI/ai-os/30_skills/ponytail/SKILL.md`.
   - Portfolio link: the published page must show a visible link to `https://hamzeh.framer.ai/?utm_source=snapp-doctor-concept&utm_medium=referral`. Check it is there before every deploy.
   - Ravi is a paid font. Before publishing, register a licence for this project in the fontiran.com panel, then put its code in `src/index.css` and in `public/fonts/FontLicense.txt`. The licence forbids handing out the files, so keep them out of a public repo.
-  - Hero video: `public/hero.mp4` is built by `tools/heart-video/build.sh` (Blender and ffmpeg) from `brain.mp4`, the original clip. When the heart shows and beats is in `timing.py`. Where the head sits is the video's object position in `src/App.tsx`.
+  - Hero video: `public/hero.mp4` is built by `tools/heart-video/build.sh` (Blender and ffmpeg) from `brain.mp4`, the original clip. The heart belongs in the chest, never in the head. When the view moves, how the chest is framed and how the heart beats are in `scene.py`. Where the body sits on the page is the video's object position in `src/App.tsx`.
   - Text sits on a moving video. After changing the tint, text colours or layout, check contrast on several video frames, including short phones (390×664) and small landscape windows (732×458). Full-size screens alone hide problems.
 
 ## Session end (in addition to the AI OS routine)
